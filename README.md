@@ -2,14 +2,14 @@
 
 JOTP 是一套开源的私有两步验证（2FA/OTP）工具：Chrome 扩展和 iOS/macOS App 共用同一个加密仓库，并通过自建的 Cloudflare Worker 同步。二维码、TOTP/HOTP、Steam、Battle.net 等验证码都在本地生成。
 
-这个仓库是项目的总入口，只放使用说明和仓库索引；代码公开，个人密钥单独保存在私有仓库，不随本项目公开。
+这个仓库是项目的总入口，只放使用说明和仓库索引；代码公开，个人部署配置不在本仓库中保存。
 
 ## 仓库
 
 | 仓库 | 用途 | 可见性 |
 | --- | --- | --- |
 | [`jotp-client`](https://github.com/jotp-chrome/jotp-client) | Chrome 扩展 + iOS/macOS Flutter 客户端 | Public |
-| [`jotp-worker`](https://github.com/jotp-chrome/jotp-worker) | Cloudflare Worker 私有同步服务 | Public |
+| [`jotp-worker`](https://github.com/jotp-chrome/jotp-worker) | Cloudflare Worker 同步服务 | Public |
 
 ## Chrome 扩展
 
@@ -58,11 +58,13 @@ npx wrangler secret put AUTH_TOKEN
 3. 其他设备可以手动输入同样的三项配置，或在已配置的设备上打开「显示配置二维码」，再到新设备用「扫码导入配置」扫描。二维码包含服务令牌和加密密钥，等同于完整同步凭据，不要截图或转发。
 4. 自动同步会在启动、回到前台、解锁仓库和保存改动后检查云端；也可以手动点「Sync now」。
 
+部署配置和个人同步凭据只在本地或私有环境中保存，不提交到本仓库或客户端仓库。
 
 ## 安全约定
 
 - **服务令牌**只负责访问 Worker；**加密密钥**只在本机用于派生 AES/HMAC 密钥，不会发给 Worker。
 - 两个密钥必须不同；JOTP 会拒绝相同的值。
+- 同步二维码和凭据按密码级材料管理，不要提交到任何公开位置。
 - 覆盖安装 JOTP 前先导出备份或确认 Cloudflare 同步；签名证书变化可能导致 Keychain 中的旧仓库密钥不可访问。
 - 本仓库、客户端仓库和 Worker 仓库都不应出现真实服务令牌、加密密钥、证书或描述文件。
 
