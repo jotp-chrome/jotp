@@ -1,15 +1,15 @@
 # JOTP
 
-JOTP 是一套私有的两步验证（2FA/OTP）工具：Chrome 扩展和 iOS/macOS App 共用同一个加密仓库，并通过自建的 Cloudflare Worker 同步。二维码、TOTP/HOTP、Steam、Battle.net 等验证码都在本地生成。
+JOTP 是一套开源的私有两步验证（2FA/OTP）工具：Chrome 扩展和 iOS/macOS App 共用同一个加密仓库，并通过自建的 Cloudflare Worker 同步。二维码、TOTP/HOTP、Steam、Battle.net 等验证码都在本地生成。
 
-这个仓库是项目的总入口，只放使用说明和仓库索引；代码与密钥分开存放。
+这个仓库是项目的总入口，只放使用说明和仓库索引；代码公开，个人密钥单独保存在私有仓库，不随本项目公开。
 
 ## 仓库
 
 | 仓库 | 用途 | 可见性 |
 | --- | --- | --- |
-| [`jotp-client`](https://github.com/jotp-chrome/jotp-client) | Chrome 扩展 + iOS/macOS Flutter 客户端 | Private |
-| [`jotp-worker`](https://github.com/jotp-chrome/jotp-worker) | Cloudflare Worker 私有同步服务 | Private |
+| [`jotp-client`](https://github.com/jotp-chrome/jotp-client) | Chrome 扩展 + iOS/macOS Flutter 客户端 | Public |
+| [`jotp-worker`](https://github.com/jotp-chrome/jotp-worker) | Cloudflare Worker 私有同步服务 | Public |
 
 ## Chrome 扩展
 
